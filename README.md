@@ -9,6 +9,8 @@
 - **get_child_pages** — 获取子页面列表
 - **get_page_attachments** — 获取附件列表
 
+需要 Python 3.10+。
+
 ## 安装
 
 ### 1. 创建虚拟环境并安装
@@ -65,9 +67,8 @@ mcp dev confluence_mcp/server.py
   "mcp": {
     "servers": {
       "confluence": {
-        "command": "python",
+        "command": "/path/to/confluence-mcp/.venv/bin/python",
         "args": ["-m", "confluence_mcp.server"],
-        "cwd": "C:\\Users\\wang2\\mcp\\confluence-mcp",
         "env": {
           "CONFLUENCE_BASE_URL": "https://confluence.yourcompany.com",
           "CONFLUENCE_PAT": "your_token_here",
@@ -79,7 +80,21 @@ mcp dev confluence_mcp/server.py
 }
 ```
 
+把 `/path/to/confluence-mcp` 换成实际路径；Windows 下 `command` 改为 `C:\path\to\confluence-mcp\.venv\Scripts\python.exe`。已经执行过 `pip install -e .` 时不需要设置 `cwd`。
+
 > 也可以不在 settings.json 里写 env，而是让 server 从 `.env` 文件读取。
+
+## 集成到 Claude Code
+
+```bash
+claude mcp add confluence \
+  --env CONFLUENCE_BASE_URL=https://confluence.yourcompany.com \
+  --env CONFLUENCE_PAT=your_token_here \
+  --env CONFLUENCE_VERIFY_SSL=true \
+  -- /path/to/confluence-mcp/.venv/bin/python -m confluence_mcp.server
+```
+
+Windows 下把最后一个参数换成 `.venv\Scripts\python.exe`。
 
 ## 集成到 Claude Desktop
 
@@ -89,9 +104,8 @@ mcp dev confluence_mcp/server.py
 {
   "mcpServers": {
     "confluence": {
-      "command": "C:\\Users\\wang2\\mcp\\confluence-mcp\\.venv\\Scripts\\python.exe",
+      "command": "/path/to/confluence-mcp/.venv/bin/python",
       "args": ["-m", "confluence_mcp.server"],
-      "cwd": "C:\\Users\\wang2\\mcp\\confluence-mcp",
       "env": {
         "CONFLUENCE_BASE_URL": "https://confluence.yourcompany.com",
         "CONFLUENCE_PAT": "your_token_here"
@@ -100,6 +114,8 @@ mcp dev confluence_mcp/server.py
   }
 }
 ```
+
+把 `/path/to/confluence-mcp` 换成实际路径。Windows 下 `command` 改为 `C:\path\to\confluence-mcp\.venv\Scripts\python.exe`。配置文件位置：macOS 为 `~/Library/Application Support/Claude/claude_desktop_config.json`，Windows 为 `%APPDATA%\Claude\claude_desktop_config.json`。
 
 ## 使用方式
 
