@@ -144,3 +144,7 @@ LLM 会自动调用 `get_confluence_page` 获取内容，然后基于内容回�
 - `https://confluence.example.com/display/SPACE/Page+Title`
 - `https://confluence.example.com/spaces/SPACE/pages/12345/Page+Title`
 - `https://confluence.example.com/wiki/spaces/SPACE/pages/12345/...`
+
+## 许可证
+
+MIT — 见 [LICENSE](LICENSE)。
